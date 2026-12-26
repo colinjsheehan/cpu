@@ -134,7 +134,7 @@ function pins() {
 }
 
 function parts() {
-  const clear = { x: 1.4, z: -20, w: 8, d: 20 }; // nothing stands behind the logo
+  const clear = { x: 17, z: -22, w: 16, d: 22 }; // nothing stands behind the logo
   const roll = dice(4), cans = [], blocks = [];
   while (cans.length < 26 || blocks.length < 22) {
     const x = -34 + roll() * 72, z = -30 + roll() * 52;
@@ -166,25 +166,30 @@ export function createBoard(time) {
   return group;
 }
 
-const load = (file) => new THREE.TextureLoader().loadAsync(new URL(`../brand/${file}`, import.meta.url).href);
+// The college logo, unaltered, pinned to the top right corner of the picture.
+// Without the picture file nothing shows and the page still works.
+const SHAPE = 916 / 1024; // the height of the picture for a width of 1
 
-// The college logo, unaltered, given depth by stacking copies of its outline.
-// Without the picture file the group stays empty and the page works as before.
+// Add the logo to the camera, so it always faces straight out and never moves.
 export function createLogo(ready) {
-  const group = new THREE.Group();
-  load("epsom-logo.png").then((map) => {
+  const material = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false });
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(1, SHAPE), material);
+  logo.visible = false;
+  logo.renderOrder = 10;
+  new THREE.TextureLoader().load(new URL("../brand/epsom-logo.png", import.meta.url).href, (map) => {
     map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 8;
-    const width = 5, height = (width * map.image.height) / map.image.width, layers = 14, depth = 0.3;
-    const shape = new THREE.PlaneGeometry(width, height);
-    const side = new THREE.InstancedMesh(shape, new THREE.MeshBasicMaterial({ map, color: "#7FA9B4", alphaTest: 0.4 }), layers);
-    for (let i = 0; i < layers; i++) side.setMatrixAt(i, new THREE.Matrix4().makeTranslation(0, 0, -(depth * (i + 1)) / layers));
-    const front = new THREE.Mesh(shape, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
-    front.position.z = 0.005;
-    group.add(side, front);
+    material.map = map;
+    material.needsUpdate = logo.visible = true;
     ready();
-  }, () => {});
-  return group;
+  }, undefined, () => {});
+  // The same size on every page, in a picture this many pixels wide and high.
+  logo.place = (camera, wide, high) => {
+    const away = 10, pixel = (2 * away * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / high;
+    const width = wide < 500 ? 64 : 88, height = width * SHAPE;
+    logo.scale.setScalar(width * pixel);
+    logo.position.set((wide / 2 - 18 - width / 2) * pixel, (high / 2 - 14 - height / 2) * pixel, -away);
+  };
+  return logo;
 }
 
 // The lid that covers the CPU in the opening shot.

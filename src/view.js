@@ -414,10 +414,8 @@ export function createView(host, fixedLevel = null) {
   const lid = createLid(TITLE);
   scene.add(lid.group);
   const logo = createLogo(() => wake());
-  scene.add(logo);
-  // It stands still over the back of the board, at an angle that shows its depth.
-  logo.position.set(1.4, 3.4, -14.5);
-  logo.rotation.set(-0.45, 0.24, 0, "YXZ");
+  camera.add(logo); // so it never turns or moves
+  scene.add(camera);
   let opening = still.matches ? null : { from: null };
   function endOpening() {
     opening = null;
@@ -492,6 +490,7 @@ export function createView(host, fixedLevel = null) {
     composer.setSize(w, h);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    logo.place(camera, w, h);
     wake();
   }
   setLevel(fixedLevel ?? 0);
