@@ -1,0 +1,22 @@
+// The instruction list shown in the editor, in our own words.
+export const HELP = [
+  ["LDM #n", "Load the number n into the ACC"],
+  ["LDD address", "Load what is at the address"],
+  ["LDI address", "The address holds another address. Load what is there"],
+  ["LDX address", "Load what is at the address plus the IX"],
+  ["LDR #n", "Load the number n into the IX"],
+  ["MOV IX", "Copy the ACC to the IX"],
+  ["STO address", "Store the ACC at the address"],
+  ["ADD, SUB", "Add to or subtract from the ACC: an address or #n"],
+  ["INC, DEC", "Add 1 to or subtract 1 from the ACC or the IX"],
+  ["CMP", "Compare the ACC with an address or #n"],
+  ["CMI address", "The address holds another address. Compare with what is there"],
+  ["JMP address", "Always jump"],
+  ["JPE, JPN", "Jump if the compare was True (JPE) or False (JPN)"],
+  ["AND, OR, XOR", "Work on the bits of the ACC with an address or #n"],
+  ["LSL #n, LSR #n", "Shift the 8 bits left or right n places"],
+  ["IN, OUT", "Key in a character, or print the one in the ACC"],
+  ["END", "Stop the program"],
+  ["#74 B01001010 &4A", "The same number in denary, binary and hexadecimal"],
+  ["name:", "A label. Put it before an instruction or a piece of data"],
+];

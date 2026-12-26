@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk inside the CPU</title>
+<meta name="description" content="A free 3D processor for A Level Computer Science 9618. Write an assembly program and watch it run, one register transfer at a time.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231A2241' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2382C9BE' d='M2 2h4v4H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/spectral-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <section class="scene" aria-label="3D view of the processor">
+    <h1>Walk inside the CPU</h1>
+    <button id="zoom" type="button">Zoom in</button>
+    <div id="stage"></div>
+  </section>
+  <aside>
+    <section id="now" aria-label="This step">
+      <ol id="phases"><li>Fetch</li><li>Decode</li><li>Execute</li></ol>
+      <div aria-live="polite"><p id="rtn"></p><p id="say"></p></div>
+      <form id="keyform" hidden><label for="key">Key in one character</label><input id="key" maxlength="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></form>
+    </section>
+    <div class="controls" id="controls">
+      <button id="step" type="button" class="main">Step</button>
+      <button id="run" type="button">Run</button>
+      <button id="instruction" type="button">Whole instruction</button>
+      <button id="back" type="button">Back</button>
+      <button id="restart" type="button">Restart</button>
+      <select id="speed" aria-label="Speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select>
+    </div>
+    <section>
+      <div class="head"><h2>Program in memory</h2><button id="edit" type="button" class="link">Edit program</button></div>
+      <div id="editor" hidden>
+        <label for="example">Start from</label>
+        <select id="example"></select>
+        <label for="source">Your program, one instruction on each line</label>
+        <textarea id="source" rows="16" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="problem"></textarea>
+        <p id="problem" role="alert"></p>
+        <div class="row"><button id="load" type="button" class="main">Load into memory</button><button id="cancel" type="button">Cancel</button></div>
+        <details><summary>Instructions you can use</summary><dl id="help"></dl></details>
+      </div>
+      <ol id="listing"></ol>
+    </section>
+    <section id="values">
+      <h2>Output</h2><output id="output"></output>
+      <h2>Registers</h2><dl id="registers"></dl>
+    </section>
+    <p class="hint">The left and right arrow keys step back and forward.</p>
+  </aside>
+  <p id="mark">cjs 2027</p>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
